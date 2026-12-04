@@ -1,0 +1,10 @@
+[project]
+name = "tapeguard-xlayer"
+version = "0.1.0"
+description = "Read-only TapeOut circuit and DeWEB verification for X Layer"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.unittest]
+start-directory = "tests"
