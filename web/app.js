@@ -58,8 +58,8 @@ function renderAudit(data) {
     <td><span class="${f.status === 'ok' ? 'ok' : (f.status === 'mismatch' || f.status === 'incomplete' ? 'bad' : 'warn')}">${esc(f.status)}</span></td>
     <td class="mono">${esc(short(f.actual_sha256 || f.declared_sha256 || '', 24))}</td></tr>`).join('');
   $('auditOut').innerHTML = `
-    <p><span class="${data.verdict === 'verified' ? 'ok' : 'warn'}">${esc((data.verdict || 'review').toUpperCase())}</span> · container ${esc(short(data.container))} · block ${esc(data.block)} · paths ${esc(data.files_total_paths)}/${esc(data.path_count)}</p>
-    <p>resolution status ${esc(res.status || '—')} · paid ${esc(res.paid ?? '—')} · stores ${storeRows ? 'checked' : '—'}</p>
+    <p><span class="${data.verdict === 'verified' ? 'ok' : 'warn'}">${esc((data.verdict || 'review').toUpperCase())}</span> · container ${esc(short(data.container))} · block ${esc(data.block)}</p>
+    <p>audit coverage ${esc(data.files_audited)}/${esc(data.files_total_paths)} files · manifest ${esc(data.manifest_paths_read)}/${esc(data.path_count)} paths${data.manifest_truncated ? ' · truncated' : ''} · resolution status ${esc(res.status || '—')} · paid ${esc(res.paid ?? '—')} · stores ${storeRows ? 'checked' : '—'}</p>
     <table><tr><th>path</th><th>size</th><th>type</th><th>status</th><th>sha256</th></tr>${fileRows}</table>
     ${storeRows ? `<table><tr><th>proxy</th><th>implementation</th><th>pinned</th></tr>${storeRows}</table>` : ''}`;
 }
@@ -117,7 +117,7 @@ $('verifyBtn').addEventListener('click', async () => {
 $('policyBtn').addEventListener('click', async () => {
   $('policyOut').textContent = 'Evaluating policy circuit on X Layer…';
   try {
-    const q = new URLSearchParams({ preset: 'majority-3', processor: $('processor').value, id: $('circuitId').value, signals: currentSignals().map(Number).join(',') });
+    const q = new URLSearchParams({ preset: 'majority-3', signals: currentSignals().map(Number).join(',') });
     renderPolicy(await api('/api/policy?' + q.toString()));
   } catch (e) { $('policyOut').innerHTML = `<p class="bad">${esc(e.message)}</p>`; }
 });
