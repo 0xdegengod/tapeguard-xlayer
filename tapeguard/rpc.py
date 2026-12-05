@@ -54,21 +54,29 @@ class XLayerRPC:
             data=body,
             headers={"content-type": "application/json", "user-agent": "tapeguard-xlayer/0.1"},
         )
+        deadline = time.monotonic() + self.timeout
         payload = None
         for attempt in range(4):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise RPCError(f"{endpoint.url}: request timed out")
             try:
-                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                with urllib.request.urlopen(request, timeout=remaining) as response:
                     payload = json.loads(response.read().decode("utf-8"))
                 break
             except HTTPError as exc:
                 if exc.code in (408, 425, 429, 500, 502, 503, 504) and attempt < 3:
-                    time.sleep(0.5 * (2 ** attempt) + random.random() * 0.25)
-                    continue
+                    delay = 0.5 * (2 ** attempt) + random.random() * 0.25
+                    if time.monotonic() + delay < deadline:
+                        time.sleep(delay)
+                        continue
                 raise
             except (URLError, TimeoutError):
                 if attempt < 3:
-                    time.sleep(0.5 * (2 ** attempt) + random.random() * 0.25)
-                    continue
+                    delay = 0.5 * (2 ** attempt) + random.random() * 0.25
+                    if time.monotonic() + delay < deadline:
+                        time.sleep(delay)
+                        continue
                 raise
         if payload is None:
             raise RPCError(f"{endpoint.url}: no response")
