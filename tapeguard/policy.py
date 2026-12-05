@@ -27,10 +27,17 @@ def evaluate_preset(
     block: str | int = "latest",
 ) -> dict[str, Any]:
     config = POLICY_PRESETS[preset]
-    processor = processor or config["reference_processor"]
-    circuit_id = int(circuit_id if circuit_id is not None else config["reference_circuit_id"])
+    reference_processor = config.get("reference_processor")
+    reference_circuit_id = config.get("reference_circuit_id")
+    processor = processor or reference_processor
+    circuit_id = int(circuit_id if circuit_id is not None else reference_circuit_id)
+    if reference_processor is not None and reference_circuit_id is not None:
+        if circuit_id != int(reference_circuit_id):
+            raise ValueError(f"preset {preset} requires circuit #{reference_circuit_id}")
+        if str(processor).lower() != str(reference_processor).lower():
+            raise ValueError(f"preset {preset} requires processor {reference_processor}")
     result = policy_check(reader, processor, circuit_id, signals, block)
-    bits = [1 if bool(signal) else 0 for signal in signals]
+    bits = [int(bit) for bit in result["signals"]]
     result.update(
         {
             "preset": preset,

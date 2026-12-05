@@ -273,7 +273,14 @@ def verify_circuit(reader: XLayerRPC, processor: str, circuit_id: int, max_rows:
 
 
 def policy_check(reader: XLayerRPC, processor: str, circuit_id: int, signals: list[bool] | tuple[bool, ...], block: str | int = "latest") -> dict[str, Any]:
-    bits = [1 if bool(signal) else 0 for signal in signals]
+    bits: list[int] = []
+    for signal in signals:
+        if isinstance(signal, bool):
+            bits.append(1 if signal else 0)
+        elif isinstance(signal, int) and signal in (0, 1):
+            bits.append(signal)
+        else:
+            raise ValueError("policy signals must be 0 or 1")
     local = eval_combinational(fetch_netlist(reader, processor, circuit_id, block)[0], bits)
     chain = eval_circuit(reader, processor, circuit_id, bits, block)
     allow = bool(chain and all(bit == 1 for bit in chain))

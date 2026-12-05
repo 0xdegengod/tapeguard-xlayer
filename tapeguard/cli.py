@@ -21,7 +21,15 @@ def _json(obj) -> None:
 def _signals(raw: str | None) -> list[int] | None:
     if raw is None:
         return None
-    return [int(part) for part in raw.split(",") if part.strip() != ""]
+    values = []
+    for part in raw.split(","):
+        if not part.strip():
+            continue
+        value = int(part)
+        if value not in (0, 1):
+            raise ValueError("policy signals must be 0 or 1")
+        values.append(value)
+    return values
 
 
 def cmd_health(args) -> None:
