@@ -107,8 +107,9 @@ def audit_site(
                 counts[status] += 1
         files.append(entry)
 
-    audited = sum(counts.values())
-    verified = counts["ok"]
+    bad = sum(value for key, value in counts.items() if key != "ok")
+    stores_ok = all(store["ok"] for store in stores)
+    complete = len(paths) == int(path_count) and len(paths) <= max_files and int(path_count) <= 200
     return {
         "container": container,
         "block": int(block, 16),
@@ -120,7 +121,7 @@ def audit_site(
         "files_total_paths": len(paths),
         "counts": counts,
         "verified_files": verified,
-        "verdict": "verified" if counts["ok"] > 0 and counts["mismatch"] == 0 and counts["incomplete"] == 0 and counts["missing"] == 0 and counts["skipped"] == 0 else "review",
+        "verdict": "verified" if counts["ok"] > 0 and bad == 0 and complete and stores_ok else "review",
         "stores": stores,
         "files": files,
     }
