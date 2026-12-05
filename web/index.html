@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TapeGuard — X Layer TapeOut monitor</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>TapeGuard</h1>
+      <p>Verify TapeOut circuits and DeWEB files on X Layer before you trust them.</p>
+    </div>
+    <div class="badges">
+      <span class="badge">X Layer · 196</span>
+      <span class="badge">read-only</span>
+      <span class="badge" id="health">connecting…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Target</h2>
+      <div class="row">
+        <input id="target" value="6.2.272.tape" spellcheck="false" />
+        <button id="resolveBtn">Resolve</button>
+        <button id="auditBtn" class="primary">Audit DeWEB</button>
+      </div>
+      <div id="resolveOut" class="output"></div>
+    </section>
+
+    <section class="card">
+      <h2>Policy circuit</h2>
+      <div class="row wrap">
+        <label>Processor <input id="processor" value="0x57F319CF056F72F48cF1dbb670F2A3DB007Aa355" /></label>
+        <label>Circuit <input id="circuitId" value="3" inputmode="numeric" /></label>
+        <label>Rows <input id="rows" value="8" inputmode="numeric" /></label>
+        <button id="verifyBtn" class="primary">Verify vs chain</button>
+        <button id="policyBtn" title="Evaluate the pinned OrderGuard #3 majority preset">Evaluate policy</button>
+      </div>
+      <div class="row wrap policy" id="policyInputs"></div>
+      <div id="circuitOut" class="output"></div>
+      <div id="policyOut" class="output"></div>
+    </section>
+
+    <section class="card">
+      <h2>DeWEB integrity audit</h2>
+      <div id="auditOut" class="output">Run “Audit DeWEB” to read the SiteRegistry manifest and SHA-256 check files.</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>TapeGuard makes no transactions, holds no keys, and only accepts chain data when independent RPC operators agree.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
