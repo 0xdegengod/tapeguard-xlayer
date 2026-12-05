@@ -40,6 +40,7 @@ class LiveXLayerTests(unittest.TestCase):
         self.assertIsNotNone(resolution.container)
         result = audit_site(self.rpc, resolution.container, max_files=2)
         self.assertGreater(result["files_audited"], 0)
+        self.assertEqual(result["verified_files"], result["counts"]["ok"])
         self.assertIn(result["verdict"], {"verified", "review"})
         self.assertTrue(all(store["ok"] for store in result["stores"]))
 

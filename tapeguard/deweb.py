@@ -120,7 +120,7 @@ def audit_site(
         "files_audited": min(len(paths), max_files),
         "files_total_paths": len(paths),
         "counts": counts,
-        "verified_files": verified,
+        "verified_files": counts["ok"],
         "verdict": "verified" if counts["ok"] > 0 and bad == 0 and complete and stores_ok else "review",
         "stores": stores,
         "files": files,
