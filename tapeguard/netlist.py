@@ -14,6 +14,8 @@ from dataclasses import dataclass
 from itertools import product
 from typing import Iterable
 
+MAX_LOCAL_INPUTS = 64
+
 
 class NetlistError(ValueError):
     pass
@@ -199,18 +201,34 @@ def exhaustive_inputs(n_in: int) -> list[list[int]]:
 
 
 def sample_inputs(n_in: int, max_rows: int) -> list[list[int]]:
+    if n_in < 1:
+        raise NetlistError("netlist: n_in must be positive")
+    if n_in > MAX_LOCAL_INPUTS:
+        raise NetlistError("netlist: too many inputs for local verification")
+    if max_rows < 1:
+        raise NetlistError("netlist: max_rows must be positive")
     total = 1 << n_in
     if total <= max_rows:
         return exhaustive_inputs(n_in)
-    chosen: set[int] = {0, total - 1}
-    chosen.update((1 << bit) & (total - 1) for bit in range(n_in))
-    # total is a power of two; an odd stride visits every residue without early cycles.
-    step = max(1, (total // max_rows) | 1)
-    for k in range(total):
-        if len(chosen) >= max_rows:
-            break
-        chosen.add((k * step) & (total - 1))
-    return [[(row >> bit) & 1 for bit in range(n_in)] for row in sorted(chosen)]
+    pool: list[int] = []
+    seen: set[int] = set()
+    candidates = [0, total - 1, *[(1 << bit) & (total - 1) for bit in range(n_in)]]
+    for value in candidates:
+        if value not in seen:
+            seen.add(value)
+            pool.append(value)
+    rows = pool[:max_rows]
+    if len(rows) < max_rows:
+        # total is a power of two; an odd stride visits every residue without early cycles.
+        step = max(1, (total // max_rows) | 1)
+        for k in range(total):
+            if len(rows) >= max_rows:
+                break
+            value = (k * step) & (total - 1)
+            if value not in seen:
+                seen.add(value)
+                rows.append(value)
+    return [[(row >> bit) & 1 for bit in range(n_in)] for row in sorted(rows)]
 
 
 def truth_table(nl: Netlist, max_rows: int = 256) -> list[dict[str, object]]:

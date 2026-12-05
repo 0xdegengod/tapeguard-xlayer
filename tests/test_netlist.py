@@ -1,6 +1,6 @@
 import unittest
 
-from tapeguard.netlist import NandGate, Netlist, eval_combinational, pack_inputs, parse, serialize, unpack_outputs
+from tapeguard.netlist import MAX_LOCAL_INPUTS, NandGate, Netlist, NetlistError, eval_combinational, pack_inputs, parse, sample_inputs, serialize, unpack_outputs
 
 
 class NetlistTests(unittest.TestCase):
@@ -30,6 +30,16 @@ class NetlistTests(unittest.TestCase):
         nl = Netlist(1, 1, (NandGate("NAND", 2, 4),))
         with self.assertRaises(Exception):
             serialize(nl)
+
+    def test_sample_inputs_respects_row_limit(self):
+        rows = sample_inputs(3, 1)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(len(rows[0]), 3)
+        self.assertEqual(len(sample_inputs(3, 5)), 5)
+
+    def test_sample_inputs_rejects_oversized_input_space(self):
+        with self.assertRaises(NetlistError):
+            sample_inputs(MAX_LOCAL_INPUTS + 1, 8)
 
 
 if __name__ == "__main__":
