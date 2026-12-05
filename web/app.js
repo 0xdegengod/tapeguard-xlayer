@@ -45,7 +45,7 @@ function renderPolicy(data) {
   const cls = data.allow ? 'ok' : 'bad';
   const labels = data.input_labels || [];
   $('policyOut').innerHTML = `
-    <p><span class="${cls}">${esc(data.verdict.toUpperCase())}</span> · preset ${esc(data.preset)} · circuit #${esc(data.circuit_id)}</p>
+    <p><span class="${cls}">${esc(data.verdict.toUpperCase())}</span> · preset ${esc(data.preset)} · processor ${esc(short(data.processor))} · circuit #${esc(data.circuit_id)}</p>
     <p>${(data.signals || []).map((s, i) => `${esc(labels[i] || 'signal_' + i)}=${s ? 1 : 0}`).join(' · ')}</p>
     <p>local outputs ${esc(bits(data.local_outputs))} · chain outputs ${esc(bits(data.chain_outputs))} · reference ${esc(data.reference_allow)}</p>`;
 }
