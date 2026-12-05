@@ -7,10 +7,13 @@ asks for, reads, prints, or commits private keys.
 from __future__ import annotations
 
 import json
+import random
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from typing import Any
+from urllib.error import HTTPError, URLError
 
 
 class RPCError(RuntimeError):
@@ -51,8 +54,24 @@ class XLayerRPC:
             data=body,
             headers={"content-type": "application/json", "user-agent": "tapeguard-xlayer/0.1"},
         )
-        with urllib.request.urlopen(request, timeout=self.timeout) as response:
-            payload = json.loads(response.read().decode("utf-8"))
+        payload = None
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as response:
+                    payload = json.loads(response.read().decode("utf-8"))
+                break
+            except HTTPError as exc:
+                if exc.code in (408, 425, 429, 500, 502, 503, 504) and attempt < 3:
+                    time.sleep(0.5 * (2 ** attempt) + random.random() * 0.25)
+                    continue
+                raise
+            except (URLError, TimeoutError):
+                if attempt < 3:
+                    time.sleep(0.5 * (2 ** attempt) + random.random() * 0.25)
+                    continue
+                raise
+        if payload is None:
+            raise RPCError(f"{endpoint.url}: no response")
         if "error" in payload:
             raise RPCError(f"{endpoint.url}: {payload['error']}")
         if "result" not in payload:
