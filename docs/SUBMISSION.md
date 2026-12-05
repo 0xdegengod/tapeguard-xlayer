@@ -1,6 +1,6 @@
 # Ready-to-submit draft — X Layer TapeOut Accelerate
 
-> Fill the bracketed placeholders after the public repo/demo link is approved. Do not submit until Obaro approves.
+> Ready-to-submit draft. Do not submit until Obaro approves.
 
 ## Project name
 
@@ -13,8 +13,8 @@ Tool / website / app that uses TapeOut circuits, processor contracts, and DeWEB 
 ## Access link
 
 - Local/demo: `python3 -m tapeguard --host 127.0.0.1 --port 8000` then open `http://127.0.0.1:8000`
-- Repository: [FILL AFTER GITHUB REPO IS CREATED]
-- Demo video: [FILL AFTER RECORDING IS APPROVED]
+- Repository: https://github.com/0xdegengod/tapeguard-xlayer
+- Demo video: https://github.com/0xdegengod/tapeguard-xlayer/blob/main/demo/tapeguard-demo.mp4 (100 seconds, no voiceover)
 
 ## One-line description
 
@@ -64,14 +64,14 @@ Onchain assets referenced:
 - OrderGuard processor: `0x57F319CF056F72F48cF1dbb670F2A3DB007Aa355`
 - DeWEB site: `tape://6.2.272.tape`
 
-## Demo video outline (≤3 minutes)
+## Demo video (100 seconds)
 
-1. **Problem (0:00–0:25)** — TapeOut circuits and DeWEB sites live onchain, but users cannot easily tell whether a netlist still matches `processor.eval` or whether a served file still matches its declared hash.
-2. **Resolve (0:25–0:50)** — enter `6.2.272.tape`; show processor, container, holder, opened/paid state.
-3. **Circuit verification (0:50–1:30)** — verify OrderGuard circuit `3`; show 8/8 rows match live eval and the majority truth table.
-4. **Policy demo (1:30–2:10)** — toggle three checks; show local and chain outputs agree, e.g. `1,1,0 -> allow`.
-5. **DeWEB audit (2:10–2:45)** — audit `6.2.272.tape`; show pinned block, file hashes verified, registry implementation checks ok.
-6. **Close (2:45–3:00)** — recap: read-only, no keys/transactions/OKB, open-source, built for TapeOut/DeWEB on X Layer.
+1. **Intro (0:00–0:08)** — problem, users, revenue model, and TapeOut usage on text cards.
+2. **Resolve (0:15–0:32)** — enter `6.2.272.tape`; show processor, container, holder, opened/paid state.
+3. **Circuit verification (0:32–0:55)** — verify OrderGuard circuit `3`; show 8/8 rows match live eval and the majority truth table.
+4. **Policy demo (0:55–1:10)** — toggle three checks; show local and chain outputs agree, e.g. `1,1,0 -> allow`.
+5. **DeWEB audit (1:10–1:32)** — audit `6.2.272.tape`; show pinned block, file hashes verified, registry implementation checks ok.
+6. **Close (1:32–1:40)** — recap: read-only, no keys/transactions/OKB, open-source, built for TapeOut/DeWEB on X Layer.
 
 ## Judging criteria mapping
 
@@ -79,9 +79,10 @@ Onchain assets referenced:
 - **Innovation:** combines circuit netlist replay, DeWEB hash audit, and policy-circuit evaluation in one read-only console.
 - **Ecosystem integration:** directly uses TapeOut processor contracts, ERC-6551 containers, SiteRegistry, DomainBinding, and X Layer RPC on chain 196.
 - **Product readiness / UX:** browser UI plus CLI, deterministic JSON output, explicit failure modes, no dependencies.
-- **Demo video:** scripted above and recorded from the working app.
+- **Demo video:** 100-second recording committed at `demo/tapeguard-demo.mp4`; covers problem, features, users, model, and TapeOut usage.
 
 ## Submission notes
 
 - No new circuit was taped out for this entry; the project is a tool/site that verifies existing TapeOut/DeWEB deployments and uses onchain data, which the rules allow.
 - No transactions, deployments, KYC, or spending are required to run the demo.
+- Rules check: the live page does not require a real person's voice in the demo video; this entry uses a 100-second screen demo with text cards.

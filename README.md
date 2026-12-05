@@ -57,4 +57,6 @@ RPC reads require exact agreement between at least two independent operators bef
 
 ## Hackathon entry
 
+Demo video (100s): [`demo/tapeguard-demo.mp4`](demo/tapeguard-demo.mp4).
+
 See [`docs/SUBMISSION.md`](docs/SUBMISSION.md) for the ready-to-submit draft and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design notes.
